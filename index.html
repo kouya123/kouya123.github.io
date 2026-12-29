@@ -1,25 +1,226 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>越谷 気象データ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Weather Portal</title>
+
+<style>
+body {
+  font-family: sans-serif;
+  background: #f1f5f9;
+  color: #334155;
+  margin: 0;
+  padding: 25px 15px;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+.date {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.card {
+  display: block;
+  background: white;
+  padding: 30px 10px;
+  border-radius: 15px;
+  text-align: center;
+  text-decoration: none;
+  color: #2563eb;
+  font-size: 22px;
+  font-weight: bold;
+  box-shadow: 0 3px 10px #0001;
+}
+
+.card:hover {
+  background: #dbeafe;
+}
+
+.weather {
+  margin-top: 35px;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px #0001;
+}
+
+.note {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.weather-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.weather-card {
+  display: block;
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 20px 12px;
+  text-align: center;
+  text-decoration: none;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+.weather-card:hover {
+  background: #dbeafe;
+}
+
+.weather-icon {
+  font-size: 32px;
+}
+
+.weather-card h3 {
+  font-size: 17px;
+}
+
+.weather-card p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.weather-card span {
+  font-size: 12px;
+  color: #2563eb;
+  font-weight: bold;
+}
+
+@media(max-width:450px) {
+  .card {
+    font-size: 18px;
+    padding: 25px 5px;
+  }
+
+  .weather-links {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
+
 <body>
+
+<div class="container">
+
+<header>
+  <h1>My Weather Portal</h1>
+  <div class="date" id="today"></div>
+  <p>気象庁 気象データ・観測地点選択</p>
+</header>
+
+<section class="links">
+  <a class="card" id="koshigaya"
+     target="_blank" rel="noopener">
+    🌤️ 越谷
+  </a>
+
+  <a class="card" id="abiko"
+     target="_blank" rel="noopener">
+    ☁️ 我孫子
+  </a>
+</section>
+
+<section class="weather">
+
+  <h2>🌦️ 流山市の天気予報</h2>
+  <p class="note">ウェザーニュース</p>
+
+  <div class="weather-links">
+
+    <a class="weather-card"
+       href="https://weathernews.jp/onebox/tenki/chiba/12220/week.html?tab=4"
+       target="_blank" rel="noopener">
+
+      <div class="weather-icon">📅</div>
+      <h3>2週間天気</h3>
+      <p>14日間の天気予報</p>
+      <span>ウェザーニュース ↗</span>
+    </a>
+
+    <a class="weather-card"
+       href="https://weathernews.jp/onebox/tenki/chiba/12220/?tab=2"
+       target="_blank" rel="noopener">
+
+      <div class="weather-icon">🕒</div>
+      <h3>1時間ごとの天気</h3>
+      <p>時間別の天気予報</p>
+      <span>ウェザーニュース ↗</span>
+    </a>
+
+  </div>
+</section>
+
+</div>
+
 <script>
-const today = new Date();
 
-const year = today.getFullYear();
-const month = today.getMonth() + 1;
+// 日本時間で今日の日付を取得
+const parts = new Intl.DateTimeFormat("ja-JP", {
+  timeZone: "Asia/Tokyo",
+  year: "numeric",
+  month: "numeric",
+  day: "numeric"
+}).formatToParts(new Date());
 
-const url =
-  "https://www.data.jma.go.jp/stats/etrn/view/daily_a1.php" +
-  "?prec_no=43" +
-  "&block_no=0364" +
-  "&year=" + year +
-  "&month=" + month +
-  "&day=&view=";
+const getPart = type =>
+  Number(parts.find(p => p.type === type).value);
 
-location.replace(url);
+const year = getPart("year");
+const month = getPart("month");
+const day = getPart("day");
+
+// 日付表示
+document.getElementById("today").textContent =
+  `${year}年${month}月${day}日`;
+
+// 気象庁URLを作成
+function makeUrl(prec, block) {
+  const params = new URLSearchParams({
+    prec_no: prec,
+    block_no: block,
+    year: year,
+    month: month,
+    day: "",
+    view: ""
+  });
+
+  return "https://www.data.jma.go.jp/stats/etrn/view/daily_a1.php?"
+    + params.toString();
+}
+
+// 越谷・我孫子のリンク設定
+document.getElementById("koshigaya").href =
+  makeUrl("43", "0364");
+
+document.getElementById("abiko").href =
+  makeUrl("45", "0376");
+
 </script>
+
 </body>
 </html>
