@@ -7,61 +7,77 @@
 <title>Weather Station</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: sans-serif;
   background: #f1f5f9;
   color: #334155;
   margin: 0;
-  padding: 25px 15px;
+  padding: 16px 12px;
 }
 
 .container {
-  max-width: 800px;
+  max-width: 650px;
   margin: auto;
 }
 
 header {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 h1 {
-  margin-bottom: 8px;
+  font-size: 27px;
+  margin: 5px 0;
 }
 
 .date {
   color: #64748b;
-  font-size: 16px;
+  font-size: 14px;
 }
 
-h2 {
-  font-size: 20px;
-  margin-top: 0;
+header p {
+  font-size: 13px;
+  margin: 8px 0;
 }
 
 .section {
-  margin-top: 30px;
   background: white;
-  padding: 20px;
-  border-radius: 15px;
-  box-shadow: 0 3px 10px #0001;
+  padding: 15px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px #0001;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+
+.note {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0 0 12px;
 }
 
 .cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
+  gap: 9px;
 }
 
 .card {
   display: block;
   background: #f8fafc;
-  padding: 22px 12px;
-  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 13px 7px;
   text-align: center;
   text-decoration: none;
   color: #334155;
-  border: 1px solid #e2e8f0;
 }
 
 .card:hover {
@@ -69,29 +85,23 @@ h2 {
 }
 
 .icon {
-  font-size: 32px;
+  font-size: 23px;
 }
 
 .card h3 {
-  font-size: 17px;
-  margin: 10px 0 6px;
+  font-size: 14px;
+  margin: 5px 0;
 }
 
 .card p {
-  font-size: 13px;
+  font-size: 11px;
   color: #64748b;
   margin: 0;
 }
 
-.note {
-  font-size: 13px;
-  color: #64748b;
-  margin-bottom: 15px;
-}
-
-@media(max-width:450px) {
+@media(min-width:500px) {
   .cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 </style>
@@ -107,10 +117,10 @@ h2 {
   <p>気象データ・天気予報ポータル</p>
 </header>
 
-<!-- 気象庁 過去の気象データ -->
+<!-- 気象庁 日別データ -->
 <section class="section">
   <h2>📊 気象庁・日別データ</h2>
-  <p class="note">過去の気象データ検索</p>
+  <p class="note">過去の気象データ</p>
 
   <div class="cards">
     <a class="card" id="koshigaya-daily"
@@ -131,8 +141,8 @@ h2 {
 
 <!-- 気象庁 アメダス -->
 <section class="section">
-  <h2>🌡️ 気象庁・アメダス毎時観測</h2>
-  <p class="note">実際に観測された気温などのデータ</p>
+  <h2>🌡️ 気象庁・アメダス</h2>
+  <p class="note">毎時の実測データ</p>
 
   <div class="cards">
     <a class="card"
@@ -140,7 +150,7 @@ h2 {
        target="_blank" rel="noopener">
       <div class="icon">🌡️</div>
       <h3>越谷</h3>
-      <p>毎時の実測データ</p>
+      <p>毎時観測</p>
     </a>
 
     <a class="card"
@@ -148,32 +158,50 @@ h2 {
        target="_blank" rel="noopener">
       <div class="icon">🌡️</div>
       <h3>我孫子</h3>
-      <p>毎時の実測データ</p>
+      <p>毎時観測</p>
     </a>
   </div>
 </section>
 
-<!-- Weathernews -->
+<!-- 天気予報 -->
 <section class="section">
   <h2>🌦️ 流山市の天気予報</h2>
-  <p class="note">ウェザーニュース</p>
+  <p class="note">各社の天気予報サイト</p>
 
   <div class="cards">
+
     <a class="card"
        href="https://weathernews.jp/onebox/tenki/chiba/12220/week.html?tab=4"
        target="_blank" rel="noopener">
       <div class="icon">📅</div>
       <h3>2週間天気</h3>
-      <p>14日間の天気予報</p>
+      <p>ウェザーニュース</p>
     </a>
 
     <a class="card"
        href="https://weathernews.jp/onebox/tenki/chiba/12220/?tab=2"
        target="_blank" rel="noopener">
       <div class="icon">🕒</div>
-      <h3>1時間ごとの天気</h3>
-      <p>時間別の天気予報</p>
+      <h3>1時間ごと</h3>
+      <p>ウェザーニュース</p>
     </a>
+
+    <a class="card"
+       href="https://weather.yahoo.co.jp/weather/jp/12/4510/12220.html"
+       target="_blank" rel="noopener">
+      <div class="icon">☀️</div>
+      <h3>Yahoo!天気</h3>
+      <p>流山市の天気</p>
+    </a>
+
+    <a class="card"
+       href="https://tenki.jp/lite/forecast/3/15/4510/12220/"
+       target="_blank" rel="noopener">
+      <div class="icon">🌈</div>
+      <h3>tenki.jp</h3>
+      <p>流山市の天気</p>
+    </a>
+
   </div>
 </section>
 
@@ -200,7 +228,7 @@ const day = getPart("day");
 document.getElementById("today").textContent =
   `${year}年${month}月${day}日`;
 
-// 気象庁の日別データURLを作成
+// 気象庁の日別データURL
 function makeDailyUrl(prec, block) {
   const params = new URLSearchParams({
     prec_no: prec,
@@ -215,7 +243,7 @@ function makeDailyUrl(prec, block) {
     + params.toString();
 }
 
-// 越谷・我孫子の日別リンク
+// 越谷・我孫子
 document.getElementById("koshigaya-daily").href =
   makeDailyUrl("43", "0364");
 
