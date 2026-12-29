@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Weather Portal</title>
+<title>Weather Station</title>
 
 <style>
 body {
@@ -34,7 +34,20 @@ h1 {
   font-size: 16px;
 }
 
-.links {
+h2 {
+  font-size: 20px;
+  margin-top: 0;
+}
+
+.section {
+  margin-top: 30px;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px #0001;
+}
+
+.cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 15px;
@@ -42,81 +55,42 @@ h1 {
 
 .card {
   display: block;
-  background: white;
-  padding: 30px 10px;
-  border-radius: 15px;
-  text-align: center;
-  text-decoration: none;
-  color: #2563eb;
-  font-size: 22px;
-  font-weight: bold;
-  box-shadow: 0 3px 10px #0001;
-}
-
-.card:hover {
-  background: #dbeafe;
-}
-
-.weather {
-  margin-top: 35px;
-  background: white;
-  padding: 20px;
-  border-radius: 15px;
-  box-shadow: 0 3px 10px #0001;
-}
-
-.note {
-  font-size: 13px;
-  color: #64748b;
-}
-
-.weather-links {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-
-.weather-card {
-  display: block;
   background: #f8fafc;
+  padding: 22px 12px;
   border-radius: 12px;
-  padding: 20px 12px;
   text-align: center;
   text-decoration: none;
   color: #334155;
   border: 1px solid #e2e8f0;
 }
 
-.weather-card:hover {
+.card:hover {
   background: #dbeafe;
 }
 
-.weather-icon {
+.icon {
   font-size: 32px;
 }
 
-.weather-card h3 {
+.card h3 {
   font-size: 17px;
+  margin: 10px 0 6px;
 }
 
-.weather-card p {
+.card p {
   font-size: 13px;
   color: #64748b;
+  margin: 0;
 }
 
-.weather-card span {
-  font-size: 12px;
-  color: #2563eb;
-  font-weight: bold;
+.note {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 15px;
 }
 
 @media(max-width:450px) {
-  .card {
-    font-size: 18px;
-    padding: 25px 5px;
-  }
-
-  .weather-links {
+  .cards {
     grid-template-columns: 1fr;
   }
 }
@@ -128,50 +102,78 @@ h1 {
 <div class="container">
 
 <header>
-  <h1>My Weather Portal</h1>
+  <h1>Weather Station</h1>
   <div class="date" id="today"></div>
-  <p>気象庁 気象データ・観測地点選択</p>
+  <p>気象データ・天気予報ポータル</p>
 </header>
 
-<section class="links">
-  <a class="card" id="koshigaya"
-     target="_blank" rel="noopener">
-    🌤️ 越谷
-  </a>
+<!-- 気象庁 過去の気象データ -->
+<section class="section">
+  <h2>📊 気象庁・日別データ</h2>
+  <p class="note">過去の気象データ検索</p>
 
-  <a class="card" id="abiko"
-     target="_blank" rel="noopener">
-    ☁️ 我孫子
-  </a>
+  <div class="cards">
+    <a class="card" id="koshigaya-daily"
+       target="_blank" rel="noopener">
+      <div class="icon">🌤️</div>
+      <h3>越谷</h3>
+      <p>日別観測データ</p>
+    </a>
+
+    <a class="card" id="abiko-daily"
+       target="_blank" rel="noopener">
+      <div class="icon">☁️</div>
+      <h3>我孫子</h3>
+      <p>日別観測データ</p>
+    </a>
+  </div>
 </section>
 
-<section class="weather">
+<!-- 気象庁 アメダス -->
+<section class="section">
+  <h2>🌡️ 気象庁・アメダス毎時観測</h2>
+  <p class="note">実際に観測された気温などのデータ</p>
 
+  <div class="cards">
+    <a class="card"
+       href="https://www.jma.go.jp/bosai/amedas/#amdno=43256&area_type=offices&area_code=110000&format=table1h&elems=53410"
+       target="_blank" rel="noopener">
+      <div class="icon">🌡️</div>
+      <h3>越谷</h3>
+      <p>毎時の実測データ</p>
+    </a>
+
+    <a class="card"
+       href="https://www.jma.go.jp/bosai/amedas/#amdno=45061&area_type=offices&area_code=120000&format=table1h&elems=53410"
+       target="_blank" rel="noopener">
+      <div class="icon">🌡️</div>
+      <h3>我孫子</h3>
+      <p>毎時の実測データ</p>
+    </a>
+  </div>
+</section>
+
+<!-- Weathernews -->
+<section class="section">
   <h2>🌦️ 流山市の天気予報</h2>
   <p class="note">ウェザーニュース</p>
 
-  <div class="weather-links">
-
-    <a class="weather-card"
+  <div class="cards">
+    <a class="card"
        href="https://weathernews.jp/onebox/tenki/chiba/12220/week.html?tab=4"
        target="_blank" rel="noopener">
-
-      <div class="weather-icon">📅</div>
+      <div class="icon">📅</div>
       <h3>2週間天気</h3>
       <p>14日間の天気予報</p>
-      <span>ウェザーニュース ↗</span>
     </a>
 
-    <a class="weather-card"
+    <a class="card"
        href="https://weathernews.jp/onebox/tenki/chiba/12220/?tab=2"
        target="_blank" rel="noopener">
-
-      <div class="weather-icon">🕒</div>
+      <div class="icon">🕒</div>
       <h3>1時間ごとの天気</h3>
       <p>時間別の天気予報</p>
-      <span>ウェザーニュース ↗</span>
     </a>
-
   </div>
 </section>
 
@@ -198,8 +200,8 @@ const day = getPart("day");
 document.getElementById("today").textContent =
   `${year}年${month}月${day}日`;
 
-// 気象庁URLを作成
-function makeUrl(prec, block) {
+// 気象庁の日別データURLを作成
+function makeDailyUrl(prec, block) {
   const params = new URLSearchParams({
     prec_no: prec,
     block_no: block,
@@ -213,12 +215,12 @@ function makeUrl(prec, block) {
     + params.toString();
 }
 
-// 越谷・我孫子のリンク設定
-document.getElementById("koshigaya").href =
-  makeUrl("43", "0364");
+// 越谷・我孫子の日別リンク
+document.getElementById("koshigaya-daily").href =
+  makeDailyUrl("43", "0364");
 
-document.getElementById("abiko").href =
-  makeUrl("45", "0376");
+document.getElementById("abiko-daily").href =
+  makeDailyUrl("45", "0376");
 
 </script>
 
