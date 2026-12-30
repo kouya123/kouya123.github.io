@@ -66,7 +66,7 @@ h1 {
 /* カード配置 */
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   justify-content: center;
   gap: 10px;
 }
@@ -84,6 +84,7 @@ h1 {
   color: #1e293b;
   text-align: center;
   text-decoration: none;
+
   transition:
     transform 0.18s ease,
     background 0.18s ease,
@@ -107,10 +108,10 @@ h1 {
   margin-top: 4px;
 }
 
-/* PC表示：3列・中央配置 */
+/* PC表示：必要な列だけ作って中央配置 */
 @media (min-width: 500px) {
   .grid {
-    grid-template-columns: repeat(3, 150px);
+    grid-template-columns: repeat(auto-fit, 150px);
     justify-content: center;
   }
 }
