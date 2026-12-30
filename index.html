@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Weather Station</title>
 
 <style>
@@ -76,17 +77,20 @@ header h1 {
   justify-content: center;
   min-height: 76px;
   padding: 12px 7px;
+
   border: 1px solid #e2e8f0;
   border-radius: 10px;
+
   background: #ffffff;
   text-align: center;
   text-decoration: none;
   color: #334155;
-  transition: background 0.15s;
-}
 
-.card:active {
-  background: #f1f5f9;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .card-title {
@@ -101,6 +105,52 @@ header h1 {
   line-height: 1.4;
 }
 
+/* PC：マウスホバー時の演出 */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-4px);
+    background: #eff6ff;
+    border-color: #93c5fd;
+    box-shadow: 0 7px 16px rgba(37, 99, 235, 0.13);
+  }
+}
+
+/* PC：クリック時 */
+.card:active {
+  transform: scale(0.98);
+}
+
+/* スマホ：タッチ操作 */
+@media (hover: none), (pointer: coarse) {
+  .card {
+    min-height: 92px;
+    padding: 16px 9px;
+    border-radius: 12px;
+  }
+
+  .card-title {
+    font-size: 14px;
+  }
+
+  .card-description {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .card:active {
+    background: #eaf2ff;
+    border-color: #93c5fd;
+    transform: scale(0.97);
+  }
+}
+
+/* 画面幅500px以上：3列 */
+@media (min-width: 500px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 footer {
   text-align: center;
   color: #94a3b8;
@@ -108,15 +158,17 @@ footer {
   margin-top: 18px;
 }
 
-@media (min-width: 500px) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* 動きを減らす設定の端末にも配慮 */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
   }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
   <header>
@@ -130,15 +182,19 @@ footer {
     <h2 class="section-title">気象庁｜日ごとの気象データ</h2>
 
     <div class="grid">
-      <a class="card" id="koshigaya-daily" target="_blank" rel="noopener">
+
+      <a class="card" id="koshigaya-daily"
+         target="_blank" rel="noopener">
         <div class="card-title">越谷</div>
         <div class="card-description">日ごとの気象データ</div>
       </a>
 
-      <a class="card" id="abiko-daily" target="_blank" rel="noopener">
+      <a class="card" id="abiko-daily"
+         target="_blank" rel="noopener">
         <div class="card-title">我孫子</div>
         <div class="card-description">日ごとの気象データ</div>
       </a>
+
     </div>
   </section>
 
@@ -147,6 +203,7 @@ footer {
     <h2 class="section-title">気象庁｜アメダス観測</h2>
 
     <div class="grid">
+
       <a class="card"
          href="https://www.jma.go.jp/bosai/amedas/#amdno=43256&area_type=offices&area_code=110000&format=table1h&elems=53410"
          target="_blank" rel="noopener">
@@ -160,6 +217,7 @@ footer {
         <div class="card-title">我孫子</div>
         <div class="card-description">1時間ごとの観測データ</div>
       </a>
+
     </div>
   </section>
 
@@ -168,6 +226,7 @@ footer {
     <h2 class="section-title">tenki.jp｜流山市</h2>
 
     <div class="grid">
+
       <a class="card"
          href="https://tenki.jp/lite/forecast/3/15/4510/12220/1hour.html"
          target="_blank" rel="noopener">
@@ -181,6 +240,7 @@ footer {
         <div class="card-title">10日間天気</div>
         <div class="card-description">10日間の天気予報</div>
       </a>
+
     </div>
   </section>
 
@@ -189,6 +249,7 @@ footer {
     <h2 class="section-title">ウェザーニュース｜流山市</h2>
 
     <div class="grid">
+
       <a class="card"
          href="https://weathernews.jp/onebox/tenki/chiba/12220/?tab=2"
          target="_blank" rel="noopener">
@@ -202,6 +263,7 @@ footer {
         <div class="card-title">2週間予報</div>
         <div class="card-description">2週間の天気予報</div>
       </a>
+
     </div>
   </section>
 
@@ -210,12 +272,14 @@ footer {
     <h2 class="section-title">Yahoo!天気｜流山市</h2>
 
     <div class="grid">
+
       <a class="card"
          href="https://weather.yahoo.co.jp/weather/jp/12/4510/12220.html"
          target="_blank" rel="noopener">
         <div class="card-title">流山市の天気</div>
         <div class="card-description">天気予報・週間予報</div>
       </a>
+
     </div>
   </section>
 
@@ -226,6 +290,7 @@ footer {
 </div>
 
 <script>
+
 /* 日本時間の日付を表示 */
 function updateDate() {
   const now = new Date();
@@ -278,6 +343,7 @@ document.getElementById("abiko-daily").href =
 
 /* 日付更新 */
 updateDate();
+
 </script>
 
 </body>
