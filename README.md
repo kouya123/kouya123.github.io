@@ -1,2 +1,2 @@
 # kouya123.github.io
-Koshigaya Weather
+Nagareyama Weather
