@@ -115,7 +115,7 @@ h1 {
   }
 }
 
-/* スマホ・タッチ端末の効果 */
+/* スマホ・タッチ端末のタップ効果 */
 @media (hover: none), (pointer: coarse) {
   .card {
     min-height: 112px;
@@ -168,23 +168,34 @@ footer {
   <div class="date" id="today"></div>
 </header>
 
-<!-- 気象庁 -->
+<!-- 気象庁：日ごとの気象データ -->
 <section class="section">
-  <h2>🌡️ 気象庁</h2>
+  <h2>🌡️ 気象庁｜日ごとの気象データ</h2>
 
   <div class="grid">
 
-    <a class="card" id="koshigaya-daily" href="#" target="_blank" rel="noopener">
+    <a class="card" id="koshigaya-daily"
+       href="#" target="_blank" rel="noopener">
       <div class="card-icon">🌡️</div>
       <div class="card-title">越谷</div>
       <div class="card-description">日ごとの気象データ</div>
     </a>
 
-    <a class="card" id="abiko-daily" href="#" target="_blank" rel="noopener">
+    <a class="card" id="abiko-daily"
+       href="#" target="_blank" rel="noopener">
       <div class="card-icon">🌡️</div>
       <div class="card-title">我孫子</div>
       <div class="card-description">日ごとの気象データ</div>
     </a>
+
+  </div>
+</section>
+
+<!-- 気象庁：アメダス観測 -->
+<section class="section">
+  <h2>☀️ 気象庁｜アメダス観測</h2>
+
+  <div class="grid">
 
     <a class="card"
        href="https://www.jma.go.jp/bosai/amedas/#amdno=43256&area_type=offices&area_code=110000&format=table1h&elems=53410"
@@ -230,7 +241,7 @@ footer {
   </div>
 </section>
 
-<!-- WeatherNews -->
+<!-- ウェザーニュース -->
 <section class="section">
   <h2>🌦️ ウェザーニュース｜流山市</h2>
 
