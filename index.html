@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Weather Station</title>
 
 <style>
@@ -74,8 +73,9 @@ header h1 {
 .card {
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  min-height: 76px;
+  min-height: 100px;
   padding: 12px 7px;
 
   border: 1px solid #e2e8f0;
@@ -93,6 +93,13 @@ header h1 {
     box-shadow 0.2s ease;
 }
 
+.card-icon {
+  display: block;
+  font-size: 27px;
+  line-height: 1.2;
+  margin-bottom: 7px;
+}
+
 .card-title {
   font-size: 14px;
   font-weight: 700;
@@ -105,7 +112,7 @@ header h1 {
   line-height: 1.4;
 }
 
-/* PC：マウスホバー時の演出 */
+/* PC：マウスホバー */
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
     transform: translateY(-4px);
@@ -115,7 +122,7 @@ header h1 {
   }
 }
 
-/* PC：クリック時 */
+/* クリック時 */
 .card:active {
   transform: scale(0.98);
 }
@@ -123,9 +130,14 @@ header h1 {
 /* スマホ：タッチ操作 */
 @media (hover: none), (pointer: coarse) {
   .card {
-    min-height: 92px;
-    padding: 16px 9px;
+    min-height: 112px;
+    padding: 15px 9px;
     border-radius: 12px;
+  }
+
+  .card-icon {
+    font-size: 29px;
+    margin-bottom: 8px;
   }
 
   .card-title {
@@ -158,7 +170,7 @@ footer {
   margin-top: 18px;
 }
 
-/* 動きを減らす設定の端末にも配慮 */
+/* 動きを減らす設定にも配慮 */
 @media (prefers-reduced-motion: reduce) {
   .card {
     transition: none;
@@ -171,121 +183,130 @@ footer {
 
 <div class="container">
 
-  <header>
-    <h1>Weather Station</h1>
-    <div class="subtitle">Nagareyama Weather Portal</div>
-    <div id="today"></div>
-  </header>
+<header>
+  <h1>Weather Station</h1>
+  <div class="subtitle">Nagareyama Weather Portal</div>
+  <div id="today"></div>
+</header>
 
-  <!-- 気象庁 日ごとの気象データ -->
-  <section class="section">
-    <h2 class="section-title">気象庁｜日ごとの気象データ</h2>
+<!-- 気象庁 日ごとの気象データ -->
+<section class="section">
+  <h2 class="section-title">気象庁｜日ごとの気象データ</h2>
 
-    <div class="grid">
+  <div class="grid">
 
-      <a class="card" id="koshigaya-daily"
-         target="_blank" rel="noopener">
-        <div class="card-title">越谷</div>
-        <div class="card-description">日ごとの気象データ</div>
-      </a>
+    <a class="card" id="koshigaya-daily"
+       target="_blank" rel="noopener">
+      <span class="card-icon">🌡️</span>
+      <span class="card-title">越谷</span>
+      <span class="card-description">日ごとの気象データ</span>
+    </a>
 
-      <a class="card" id="abiko-daily"
-         target="_blank" rel="noopener">
-        <div class="card-title">我孫子</div>
-        <div class="card-description">日ごとの気象データ</div>
-      </a>
+    <a class="card" id="abiko-daily"
+       target="_blank" rel="noopener">
+      <span class="card-icon">🌡️</span>
+      <span class="card-title">我孫子</span>
+      <span class="card-description">日ごとの気象データ</span>
+    </a>
 
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 気象庁 アメダス -->
-  <section class="section">
-    <h2 class="section-title">気象庁｜アメダス観測</h2>
+<!-- 気象庁 アメダス -->
+<section class="section">
+  <h2 class="section-title">気象庁｜アメダス観測</h2>
 
-    <div class="grid">
+  <div class="grid">
 
-      <a class="card"
-         href="https://www.jma.go.jp/bosai/amedas/#amdno=43256&area_type=offices&area_code=110000&format=table1h&elems=53410"
-         target="_blank" rel="noopener">
-        <div class="card-title">越谷</div>
-        <div class="card-description">1時間ごとの観測データ</div>
-      </a>
+    <a class="card"
+       href="https://www.jma.go.jp/bosai/amedas/#amdno=43256&area_type=offices&area_code=110000&format=table1h&elems=53410"
+       target="_blank" rel="noopener">
+      <span class="card-icon">☀️</span>
+      <span class="card-title">越谷</span>
+      <span class="card-description">1時間ごとの観測データ</span>
+    </a>
 
-      <a class="card"
-         href="https://www.jma.go.jp/bosai/amedas/#amdno=45061&area_type=offices&area_code=120000&format=table1h&elems=53410"
-         target="_blank" rel="noopener">
-        <div class="card-title">我孫子</div>
-        <div class="card-description">1時間ごとの観測データ</div>
-      </a>
+    <a class="card"
+       href="https://www.jma.go.jp/bosai/amedas/#amdno=45061&area_type=offices&area_code=120000&format=table1h&elems=53410"
+       target="_blank" rel="noopener">
+      <span class="card-icon">☀️</span>
+      <span class="card-title">我孫子</span>
+      <span class="card-description">1時間ごとの観測データ</span>
+    </a>
 
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- tenki.jp -->
-  <section class="section">
-    <h2 class="section-title">tenki.jp｜流山市</h2>
+<!-- tenki.jp -->
+<section class="section">
+  <h2 class="section-title">tenki.jp｜流山市</h2>
 
-    <div class="grid">
+  <div class="grid">
 
-      <a class="card"
-         href="https://tenki.jp/lite/forecast/3/15/4510/12220/1hour.html"
-         target="_blank" rel="noopener">
-        <div class="card-title">1時間天気</div>
-        <div class="card-description">時間ごとの天気予報</div>
-      </a>
+    <a class="card"
+       href="https://tenki.jp/lite/forecast/3/15/4510/12220/1hour.html"
+       target="_blank" rel="noopener">
+      <span class="card-icon">🕒</span>
+      <span class="card-title">1時間天気</span>
+      <span class="card-description">時間ごとの天気予報</span>
+    </a>
 
-      <a class="card"
-         href="https://tenki.jp/lite/forecast/3/15/4510/12220/10days.html"
-         target="_blank" rel="noopener">
-        <div class="card-title">10日間天気</div>
-        <div class="card-description">10日間の天気予報</div>
-      </a>
+    <a class="card"
+       href="https://tenki.jp/lite/forecast/3/15/4510/12220/10days.html"
+       target="_blank" rel="noopener">
+      <span class="card-icon">📅</span>
+      <span class="card-title">10日間天気</span>
+      <span class="card-description">10日間の天気予報</span>
+    </a>
 
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ウェザーニュース -->
-  <section class="section">
-    <h2 class="section-title">ウェザーニュース｜流山市</h2>
+<!-- ウェザーニュース -->
+<section class="section">
+  <h2 class="section-title">ウェザーニュース｜流山市</h2>
 
-    <div class="grid">
+  <div class="grid">
 
-      <a class="card"
-         href="https://weathernews.jp/onebox/tenki/chiba/12220/?tab=2"
-         target="_blank" rel="noopener">
-        <div class="card-title">1時間ごとの天気</div>
-        <div class="card-description">時間ごとの天気予報</div>
-      </a>
+    <a class="card"
+       href="https://weathernews.jp/onebox/tenki/chiba/12220/?tab=2"
+       target="_blank" rel="noopener">
+      <span class="card-icon">🌤️</span>
+      <span class="card-title">1時間ごとの天気</span>
+      <span class="card-description">時間ごとの天気予報</span>
+    </a>
 
-      <a class="card"
-         href="https://weathernews.jp/onebox/tenki/chiba/12220/week.html?tab=4"
-         target="_blank" rel="noopener">
-        <div class="card-title">2週間予報</div>
-        <div class="card-description">2週間の天気予報</div>
-      </a>
+    <a class="card"
+       href="https://weathernews.jp/onebox/tenki/chiba/12220/week.html?tab=4"
+       target="_blank" rel="noopener">
+      <span class="card-icon">🗓️</span>
+      <span class="card-title">2週間予報</span>
+      <span class="card-description">2週間の天気予報</span>
+    </a>
 
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Yahoo!天気 -->
-  <section class="section">
-    <h2 class="section-title">Yahoo!天気｜流山市</h2>
+<!-- Yahoo!天気 -->
+<section class="section">
+  <h2 class="section-title">Yahoo!天気｜流山市</h2>
 
-    <div class="grid">
+  <div class="grid">
 
-      <a class="card"
-         href="https://weather.yahoo.co.jp/weather/jp/12/4510/12220.html"
-         target="_blank" rel="noopener">
-        <div class="card-title">流山市の天気</div>
-        <div class="card-description">天気予報・週間予報</div>
-      </a>
+    <a class="card"
+       href="https://weather.yahoo.co.jp/weather/jp/12/4510/12220.html"
+       target="_blank" rel="noopener">
+      <span class="card-icon">🌦️</span>
+      <span class="card-title">流山市の天気</span>
+      <span class="card-description">天気予報・週間予報</span>
+    </a>
 
-    </div>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    Weather Station
-  </footer>
+<footer>
+  Weather Station
+</footer>
 
 </div>
 
