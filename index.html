@@ -2,375 +2,283 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Weather Station | Nagareyama</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Station</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      padding: 20px;
-      background: #eef2f6;
-      color: #263445;
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        "Noto Sans JP",
-        sans-serif;
-    }
+body {
+  margin: 0;
+  padding: 18px 12px 30px;
+  background: #f1f5f9;
+  color: #263445;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", "Yu Gothic", "Meiryo", sans-serif;
+}
 
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
+.container {
+  max-width: 650px;
+  margin: 0 auto;
+}
 
-    header {
-      background: linear-gradient(135deg, #173b59, #32769a);
-      color: white;
-      padding: 26px 24px;
-      border-radius: 16px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
-    }
+header {
+  text-align: center;
+  margin-bottom: 18px;
+}
 
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 28px;
-      letter-spacing: 1px;
-    }
+header h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
 
-    header p {
-      margin: 0;
-      opacity: 0.9;
-      font-size: 14px;
-    }
+.subtitle {
+  margin-top: 4px;
+  color: #718096;
+  font-size: 12px;
+}
 
-    #today {
-      margin-top: 18px;
-      font-size: 14px;
-      font-weight: 600;
-    }
+#today {
+  margin-top: 9px;
+  color: #64748b;
+  font-size: 12px;
+}
 
-    .section-title {
-      font-size: 18px;
-      margin: 24px 0 12px;
-      padding-left: 10px;
-      border-left: 4px solid #32769a;
-    }
+.section {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 7px rgba(0,0,0,0.045);
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+.section-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #334155;
+}
 
-    .card {
-      background: white;
-      border-radius: 12px;
-      padding: 17px;
-      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.06);
-      min-width: 0;
-    }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
 
-    .card h2 {
-      font-size: 16px;
-      margin: 0 0 8px;
-      color: #234d6b;
-    }
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 76px;
+  padding: 12px 7px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  color: #334155;
+  transition: background 0.15s;
+}
 
-    .card p {
-      font-size: 12px;
-      color: #667788;
-      line-height: 1.6;
-      margin: 0 0 12px;
-    }
+.card:active {
+  background: #f1f5f9;
+}
 
-    .link {
-      display: block;
-      text-decoration: none;
-      color: #176b9b;
-      background: #edf6fb;
-      border: 1px solid #d5e9f4;
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+}
 
-    .link:hover {
-      background: #dceef8;
-    }
+.card-description {
+  margin-top: 5px;
+  font-size: 11px;
+  color: #718096;
+  line-height: 1.4;
+}
 
-    .footer {
-      text-align: center;
-      color: #87929d;
-      font-size: 11px;
-      margin-top: 26px;
-      padding-bottom: 10px;
-    }
+footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 10px;
+  margin-top: 18px;
+}
 
-    @media (min-width: 600px) {
-      .grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 380px) {
-      body {
-        padding: 12px;
-      }
-
-      header {
-        padding: 20px 17px;
-      }
-
-      header h1 {
-        font-size: 24px;
-      }
-
-      .card {
-        padding: 12px;
-      }
-
-      .link {
-        font-size: 12px;
-        padding: 9px;
-      }
-    }
-  </style>
+@media (min-width: 500px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+</style>
 </head>
 
 <body>
-  <div class="container">
+<div class="container">
 
-    <header>
-      <h1>Weather Station</h1>
-      <p>Nagareyama Weather Portal</p>
-      <div id="today">日付を読み込み中...</div>
-    </header>
+  <header>
+    <h1>Weather Station</h1>
+    <div class="subtitle">Nagareyama Weather Portal</div>
+    <div id="today"></div>
+  </header>
 
+  <!-- 気象庁 日ごとの気象データ -->
+  <section class="section">
     <h2 class="section-title">気象庁｜日ごとの気象データ</h2>
 
     <div class="grid">
+      <a class="card" id="koshigaya-daily" target="_blank" rel="noopener">
+        <div class="card-title">越谷</div>
+        <div class="card-description">日ごとの気象データ</div>
+      </a>
 
-      <section class="card">
-        <h2>越谷（埼玉県）</h2>
-        <p>
-          気象庁の観測データ<br>
-          日ごとの気象データ
-        </p>
-        <a
-          class="link"
-          id="koshigaya-daily"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          越谷の日ごとのデータ ↗
-        </a>
-      </section>
-
-      <section class="card">
-        <h2>我孫子（千葉県）</h2>
-        <p>
-          気象庁の観測データ<br>
-          日ごとの気象データ
-        </p>
-        <a
-          class="link"
-          id="abiko-daily"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          我孫子の日ごとのデータ ↗
-        </a>
-      </section>
-
+      <a class="card" id="abiko-daily" target="_blank" rel="noopener">
+        <div class="card-title">我孫子</div>
+        <div class="card-description">日ごとの気象データ</div>
+      </a>
     </div>
+  </section>
 
-    <h2 class="section-title">気象庁｜アメダス1時間ごとの観測</h2>
+  <!-- 気象庁 アメダス -->
+  <section class="section">
+    <h2 class="section-title">気象庁｜アメダス観測</h2>
 
     <div class="grid">
+      <a class="card"
+         href="https://www.jma.go.jp/bosai/amedas/#amdno=43256&area_type=offices&area_code=110000&format=table1h&elems=53410"
+         target="_blank" rel="noopener">
+        <div class="card-title">越谷</div>
+        <div class="card-description">1時間ごとの観測データ</div>
+      </a>
 
-      <section class="card">
-        <h2>越谷アメダス</h2>
-        <p>気温・降水量などの1時間ごとの観測値</p>
-        <a
-          class="link"
-          href="https://www.jma.go.jp/bosai/amedas/#amdno=43256&area_type=offices&area_code=110000&format=table1h&elems=53410"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          越谷の1時間データ ↗
-        </a>
-      </section>
-
-      <section class="card">
-        <h2>我孫子アメダス</h2>
-        <p>気温・降水量などの1時間ごとの観測値</p>
-        <a
-          class="link"
-          href="https://www.jma.go.jp/bosai/amedas/#amdno=45061&area_type=offices&area_code=120000&format=table1h&elems=53410"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          我孫子の1時間データ ↗
-        </a>
-      </section>
-
+      <a class="card"
+         href="https://www.jma.go.jp/bosai/amedas/#amdno=45061&area_type=offices&area_code=120000&format=table1h&elems=53410"
+         target="_blank" rel="noopener">
+        <div class="card-title">我孫子</div>
+        <div class="card-description">1時間ごとの観測データ</div>
+      </a>
     </div>
+  </section>
 
-    <h2 class="section-title">WeatherNews｜流山市</h2>
+  <!-- tenki.jp -->
+  <section class="section">
+    <h2 class="section-title">tenki.jp｜流山市</h2>
 
     <div class="grid">
+      <a class="card"
+         href="https://tenki.jp/lite/forecast/3/15/4510/12220/1hour.html"
+         target="_blank" rel="noopener">
+        <div class="card-title">1時間天気</div>
+        <div class="card-description">時間ごとの天気予報</div>
+      </a>
 
-      <section class="card">
-        <h2>1時間ごとの天気</h2>
-        <p>流山市の時間別予報を確認</p>
-        <a
-          class="link"
-          href="https://weathernews.jp/onebox/tenki/chiba/12220/?tab=2"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          1時間天気を見る ↗
-        </a>
-      </section>
-
-      <section class="card">
-        <h2>2週間天気</h2>
-        <p>流山市の中期的な天気予報</p>
-        <a
-          class="link"
-          href="https://weathernews.jp/onebox/tenki/chiba/12220/week.html?tab=4"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          2週間天気を見る ↗
-        </a>
-      </section>
-
+      <a class="card"
+         href="https://tenki.jp/lite/forecast/3/15/4510/12220/10days.html"
+         target="_blank" rel="noopener">
+        <div class="card-title">10日間天気</div>
+        <div class="card-description">10日間の天気予報</div>
+      </a>
     </div>
+  </section>
 
-    <h2 class="section-title">その他の天気予報</h2>
+  <!-- ウェザーニュース -->
+  <section class="section">
+    <h2 class="section-title">ウェザーニュース｜流山市</h2>
 
     <div class="grid">
+      <a class="card"
+         href="https://weathernews.jp/onebox/tenki/chiba/12220/?tab=2"
+         target="_blank" rel="noopener">
+        <div class="card-title">1時間ごとの天気</div>
+        <div class="card-description">時間ごとの天気予報</div>
+      </a>
 
-      <section class="card">
-        <h2>Yahoo!天気</h2>
-        <p>流山市の天気予報</p>
-        <a
-          class="link"
-          href="https://weather.yahoo.co.jp/weather/jp/12/4510/12220.html"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Yahoo!天気を見る ↗
-        </a>
-      </section>
-
-      <section class="card">
-        <h2>tenki.jp｜1時間天気</h2>
-        <p>流山市の1時間ごとの予報</p>
-        <a
-          class="link"
-          href="https://tenki.jp/lite/forecast/3/15/4510/12220/1hour.html"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          1時間天気を見る ↗
-        </a>
-      </section>
-
-      <section class="card">
-        <h2>tenki.jp｜10日間天気</h2>
-        <p>流山市の10日間予報</p>
-        <a
-          class="link"
-          href="https://tenki.jp/lite/forecast/3/15/4510/12220/10days.html"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          10日間天気を見る ↗
-        </a>
-      </section>
-
+      <a class="card"
+         href="https://weathernews.jp/onebox/tenki/chiba/12220/week.html?tab=4"
+         target="_blank" rel="noopener">
+        <div class="card-title">2週間予報</div>
+        <div class="card-description">2週間の天気予報</div>
+      </a>
     </div>
+  </section>
 
-    <div class="footer">
-      Weather Station / Nagareyama Weather Portal
+  <!-- Yahoo!天気 -->
+  <section class="section">
+    <h2 class="section-title">Yahoo!天気｜流山市</h2>
+
+    <div class="grid">
+      <a class="card"
+         href="https://weather.yahoo.co.jp/weather/jp/12/4510/12220.html"
+         target="_blank" rel="noopener">
+        <div class="card-title">流山市の天気</div>
+        <div class="card-description">天気予報・週間予報</div>
+      </a>
     </div>
+  </section>
 
-  </div>
+  <footer>
+    Weather Station
+  </footer>
 
-  <script>
-    // 日本時間の日付を表示
-    function updateDate() {
-      const now = new Date();
+</div>
 
-      const dateText = new Intl.DateTimeFormat("ja-JP", {
-        timeZone: "Asia/Tokyo",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        weekday: "long"
-      }).format(now);
+<script>
+/* 日本時間の日付を表示 */
+function updateDate() {
+  const now = new Date();
 
-      document.getElementById("today").textContent =
-        "TODAY : " + dateText;
-    }
+  const dateText = new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    weekday: "long"
+  }).format(now);
 
+  document.getElementById("today").textContent = dateText;
+}
 
-    // 気象庁の日ごとのデータURLを作成
-    function makeDailyUrl(area, station) {
-      const now = new Date();
+/* 気象庁の日ごとのデータURLを作成 */
+function makeDailyUrl(area, station) {
+  const now = new Date();
 
-      const dateParts = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Tokyo",
-        year: "numeric",
-        month: "2-digit"
-      }).formatToParts(now);
+  const dateParts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit"
+  }).formatToParts(now);
 
-      const parts = {};
+  const parts = {};
 
-      dateParts.forEach(part => {
-        parts[part.type] = part.value;
-      });
+  dateParts.forEach(part => {
+    parts[part.type] = part.value;
+  });
 
-      const year = parts.year;
-      const month = parts.month;
+  const year = parts.year;
+  const month = parts.month;
 
-      return "https://www.data.jma.go.jp/stats/etrn/view/daily_a1.php"
-        + "?block_no=" + station
-        + "&day="
-        + "&month=" + month
-        + "&prec_no=" + area
-        + "&view=p1"
-        + "&year=" + year;
-    }
+  return "https://www.data.jma.go.jp/stats/etrn/view/daily_a1.php"
+    + "?block_no=" + station
+    + "&day="
+    + "&month=" + month
+    + "&prec_no=" + area
+    + "&view=p1"
+    + "&year=" + year;
+}
 
+/* 越谷・我孫子のリンク設定 */
+document.getElementById("koshigaya-daily").href =
+  makeDailyUrl("43", "0364");
 
-    // 越谷の日ごとのデータ
-    document.getElementById("koshigaya-daily").href =
-      makeDailyUrl("43", "0364");
+document.getElementById("abiko-daily").href =
+  makeDailyUrl("45", "0376");
 
-
-    // 我孫子の日ごとのデータ
-    document.getElementById("abiko-daily").href =
-      makeDailyUrl("45", "0376");
-
-
-    // 初回実行
-    updateDate();
-  </script>
+/* 日付更新 */
+updateDate();
+</script>
 
 </body>
 </html>
