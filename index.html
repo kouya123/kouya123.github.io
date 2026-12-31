@@ -29,6 +29,7 @@ body {
   margin: 0 auto;
 }
 
+/* ヘッダー */
 header {
   text-align: center;
   margin-bottom: 22px;
@@ -50,6 +51,7 @@ h1 {
   margin-top: 10px;
 }
 
+/* グループ */
 .section {
   background: #ffffff;
   border-radius: 14px;
@@ -71,13 +73,14 @@ h1 {
   gap: 10px;
 }
 
+/* ボタン */
 .card {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100px;
-  padding: 12px 7px;
+  min-height: 90px;
+  padding: 10px 7px;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   background: #ffffff;
@@ -93,8 +96,8 @@ h1 {
 }
 
 .card-icon {
-  font-size: 27px;
-  margin-bottom: 7px;
+  font-size: 25px;
+  margin-bottom: 6px;
 }
 
 .card-title {
@@ -108,10 +111,10 @@ h1 {
   margin-top: 4px;
 }
 
-/* PC表示：必要な列だけ作って中央配置 */
+/* PC表示 */
 @media (min-width: 500px) {
   .grid {
-    grid-template-columns: repeat(auto-fit, 150px);
+    grid-template-columns: repeat(auto-fit, 135px);
     justify-content: center;
   }
 }
@@ -126,15 +129,81 @@ h1 {
   }
 }
 
-/* スマホ・タッチ端末のタップ効果 */
-@media (hover: none), (pointer: coarse) {
+/* =================================
+   スマホ専用レイアウト
+   iPhone 17 縦画面を想定
+================================= */
+@media (max-width: 499px) {
+
+  body {
+    padding: 7px 8px;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  header {
+    margin-bottom: 9px;
+  }
+
+  h1 {
+    font-size: 20px;
+    margin: 3px 0;
+  }
+
+  .subtitle {
+    font-size: 10px;
+  }
+
+  .date {
+    font-size: 10px;
+    margin-top: 3px;
+  }
+
+  /* グループをコンパクトに */
+  .section {
+    padding: 9px 10px;
+    margin-bottom: 7px;
+    border-radius: 11px;
+  }
+
+  .section h2 {
+    font-size: 13px;
+    margin: 0 0 6px;
+  }
+
+  /* 3列・必要な分だけ中央配置 */
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(0, 105px));
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* スマホ用小型ボタン */
   .card {
-    min-height: 112px;
-    padding: 15px 9px;
-    border-radius: 12px;
+    min-height: 70px;
+    padding: 6px 3px;
+    border-radius: 9px;
     -webkit-tap-highlight-color: transparent;
   }
 
+  .card-icon {
+    font-size: 21px;
+    margin-bottom: 3px;
+  }
+
+  .card-title {
+    font-size: 12px;
+  }
+
+  .card-description {
+    font-size: 9px;
+    line-height: 1.25;
+    margin-top: 2px;
+  }
+
+  /* タップ時の視覚効果 */
   .card:active {
     background: #dbeafe;
     border-color: #3b82f6;
@@ -142,6 +211,12 @@ h1 {
       0 0 0 3px rgba(59, 130, 246, 0.14),
       0 3px 8px rgba(37, 99, 235, 0.12);
     transform: scale(0.96);
+  }
+
+  footer {
+    margin-top: 8px;
+    padding-bottom: 3px;
+    font-size: 9px;
   }
 }
 
@@ -152,6 +227,7 @@ h1 {
   }
 }
 
+/* フッター */
 footer {
   text-align: center;
   color: #94a3b8;
