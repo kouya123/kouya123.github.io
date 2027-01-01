@@ -108,6 +108,7 @@
       line-height: 1.2;
     }
 
+    /* PC：マウスホバー時の効果 */
     @media (hover: hover) and (pointer: fine) {
       .card:hover {
         transform: translateY(-4px);
@@ -117,6 +118,7 @@
       }
     }
 
+    /* スマホ：タップ時の効果 */
     .card:active {
       background: #dbeafe;
       border-color: #3b82f6;
@@ -134,6 +136,7 @@
       color: #94a3b8;
     }
 
+    /* PC：画面の高さが低い場合 */
     @media (min-width: 500px) and (max-height: 760px) {
       body {
         padding-top: 4px;
@@ -163,6 +166,7 @@
       }
     }
 
+    /* スマホ表示 */
     @media (max-width: 499px) {
       body {
         padding: 5px 7px;
@@ -227,6 +231,7 @@
       }
     }
 
+    /* スマホ：画面の高さが低い場合 */
     @media (max-width: 499px) and (max-height: 760px) {
       body {
         padding-top: 3px;
@@ -272,6 +277,7 @@
       <div class="date" id="current-date"></div>
     </header>
 
+    <!-- 気象庁：日ごとの気象データ -->
     <section>
       <h2>気象庁｜日ごとの気象データ</h2>
       <div class="grid">
@@ -293,6 +299,7 @@
       </div>
     </section>
 
+    <!-- 気象庁：アメダス観測 -->
     <section>
       <h2>気象庁｜アメダス観測</h2>
       <div class="grid">
@@ -316,6 +323,7 @@
       </div>
     </section>
 
+    <!-- tenki.jp -->
     <section>
       <h2>tenki.jp｜流山市</h2>
       <div class="grid">
@@ -339,6 +347,7 @@
       </div>
     </section>
 
+    <!-- ウェザーニュース -->
     <section>
       <h2>ウェザーニュース｜流山市</h2>
       <div class="grid">
@@ -362,6 +371,7 @@
       </div>
     </section>
 
+    <!-- Yahoo!天気 -->
     <section>
       <h2>Yahoo!天気｜流山市</h2>
       <div class="grid">
@@ -372,6 +382,54 @@
           <div class="icon">☀️</div>
           <div class="card-title">流山市</div>
           <div class="description">Yahoo!天気</div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Google -->
+    <section>
+      <h2>Google</h2>
+      <div class="grid">
+
+        <a class="card"
+           href="https://www.google.com/"
+           target="_blank" rel="noopener">
+          <div class="icon">🔍</div>
+          <div class="card-title">Google</div>
+          <div class="description">Google検索</div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- GitHubリポジトリ -->
+    <section>
+      <h2>GitHub</h2>
+      <div class="grid">
+
+        <a class="card"
+           href="https://github.com/kouya123/kouya123.github.io"
+           target="_blank" rel="noopener">
+          <div class="icon">📁</div>
+          <div class="card-title">GitHubリポジトリ</div>
+          <div class="description">ソースコード・編集</div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 公開サイト -->
+    <section>
+      <h2>公開サイト</h2>
+      <div class="grid">
+
+        <a class="card"
+           href="https://kouya123.github.io/"
+           target="_blank" rel="noopener">
+          <div class="icon">🌐</div>
+          <div class="card-title">kouya123.github.io</div>
+          <div class="description">公開ページ</div>
         </a>
 
       </div>
